@@ -1,0 +1,2 @@
+ALTER TABLE devices
+ALTER COLUMN ip_address DROP NOT NULL;

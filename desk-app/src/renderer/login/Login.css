@@ -1,0 +1,153 @@
+:root {
+  --color-navy: #0b2b3c;
+  --color-accent: #e8541e;
+  --color-card-bg: #fffdf8;
+  --color-error: #c0392b;
+  --color-error-bg: #fbeae7;
+  --color-muted-on-navy: #9fc3d1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.login {
+  width: 380px;
+  height: 480px;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-card-bg);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #1a1a1a;
+  overflow: hidden;
+  -webkit-app-region: drag;
+}
+
+.login__header {
+  background: var(--color-navy);
+  padding: 30px 20px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.login__decor {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.login__decor--big {
+  width: 90px;
+  height: 90px;
+  top: -40px;
+  right: -30px;
+  opacity: 0.85;
+}
+
+.login__decor--small {
+  width: 36px;
+  height: 36px;
+  bottom: -14px;
+  left: 20px;
+  background: transparent;
+  border: 3px solid var(--color-accent);
+  opacity: 0.5;
+}
+
+.login__logo {
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+  z-index: 1;
+}
+
+.login__subtitle {
+  font-size: 12px;
+  color: var(--color-muted-on-navy);
+  letter-spacing: 0.5px;
+  z-index: 1;
+}
+
+.login__body {
+  flex: 1;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  -webkit-app-region: no-drag;
+}
+
+.login__field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.login__label {
+  font-size: 12px;
+  color: #999;
+}
+
+.login__input {
+  border: none;
+  border-bottom: 2px solid #1a1a1a;
+  padding: 6px 2px;
+  font-size: 15px;
+  color: #333;
+  background: transparent;
+  font-family: inherit;
+}
+
+.login__input:focus {
+  outline: none;
+  border-bottom-color: var(--color-accent);
+}
+
+.login__input--error {
+  border-bottom-color: var(--color-error);
+}
+
+.login__error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--color-error);
+  background: var(--color-error-bg);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.login__submit {
+  text-align: center;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 10px;
+  font-size: 16px;
+  font-family: inherit;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.login__submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.login__footer {
+  text-align: center;
+  font-size: 12px;
+  color: #aaa;
+  margin-top: auto;
+}

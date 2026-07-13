@@ -1,0 +1,31 @@
+appId: com.idico.pausas-activas
+productName: Pausas Activas
+copyright: "© 2026 IDICO"
+
+directories:
+  output: dist-build
+
+files:
+  - "dist/**/*"
+  - "dist-electron/**/*"
+  - "assets/**/*"
+  - "package.json"
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: assets/icon.ico
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: false
+  perMachine: false
+  createDesktopShortcut: false
+  createStartMenuShortcut: true
+  shortcutName: "Pausas Activas"
+  runAfterFinish: true
+
+publish:
+  provider: generic
+  url: https://updates.idico.com/pausas-activas/
