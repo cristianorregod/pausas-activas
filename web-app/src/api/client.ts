@@ -2,8 +2,11 @@ import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios'
 import { authStore } from '@/store/authStore'
 import type { ApiSuccess, RefreshResult } from '@/types/api'
 
+//const API_URL = import.meta.env.VITE_API_URL as string
+const API_URL = window.location.origin + '/v1'
+
 export const client = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: API_URL,
   headers: { 'Content-Type': 'application/json' },
 })
 
@@ -34,7 +37,7 @@ function performRefresh(): Promise<string> {
 
   return axios
     .post<ApiSuccess<RefreshResult>>(
-      `${import.meta.env.VITE_API_URL}/auth/refresh`,
+      `${API_URL}/auth/refresh`,
       { refreshToken }
     )
     .then((res) => {
