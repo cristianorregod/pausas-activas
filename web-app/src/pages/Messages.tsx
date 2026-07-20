@@ -16,6 +16,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { Badge } from '@/components/ui/badge'
 import { MessageFormDialog, type MessageFormValues } from '@/components/MessageFormDialog'
 import { ConfirmDialog, deleteConfirmCopy } from '@/components/ConfirmDialog'
 import { formatDate } from '@/lib/format'
@@ -82,6 +83,7 @@ export default function Messages() {
             <TableHeader>
               <TableRow>
                 <TableHead>Mensaje</TableHead>
+                <TableHead>Ejercicios</TableHead>
                 <TableHead>Estado</TableHead>
                 <TableHead>Fecha creación</TableHead>
                 <TableHead className="text-right">Acciones</TableHead>
@@ -91,18 +93,40 @@ export default function Messages() {
               {messages.map((message) => (
                 <TableRow key={message.id}>
                   <TableCell>
+                    <div className="font-medium">{message.title}</div>
                     {message.content.length > 80 ? (
                       <Tooltip>
                         <TooltipTrigger asChild>
-                          <span className="cursor-default">
+                          <span className="mt-1 block cursor-default text-sm text-muted-foreground">
                             {truncate(message.content, 80)}
                           </span>
                         </TooltipTrigger>
                         <TooltipContent className="max-w-sm">{message.content}</TooltipContent>
                       </Tooltip>
                     ) : (
-                      message.content
+                      <div className="mt-1 text-sm text-muted-foreground">{message.content}</div>
                     )}
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex max-w-xs flex-wrap gap-1.5">
+                      {message.exercises.slice(0, 2).map((exercise) => (
+                        <Badge key={exercise} variant="outline" className="font-normal">
+                          {exercise}
+                        </Badge>
+                      ))}
+                      {message.exercises.length > 2 && (
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Badge variant="secondary" className="cursor-default">
+                              +{message.exercises.length - 2}
+                            </Badge>
+                          </TooltipTrigger>
+                          <TooltipContent className="max-w-xs">
+                            {message.exercises.slice(2).join(', ')}
+                          </TooltipContent>
+                        </Tooltip>
+                      )}
+                    </div>
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">

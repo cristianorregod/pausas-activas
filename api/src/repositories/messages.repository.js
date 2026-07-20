@@ -4,7 +4,7 @@ const { createId } = require('../lib/ids');
 async function findActive(db) {
   const result = await query(
     db,
-    'SELECT id, content FROM messages WHERE is_active = TRUE ORDER BY created_at ASC'
+    'SELECT id, title, content, exercises FROM messages WHERE is_active = TRUE ORDER BY created_at ASC'
   );
   return result.rows;
 }
@@ -46,13 +46,13 @@ async function list(db, { isActive, limit, offset }) {
   };
 }
 
-async function create(db, { content, isActive }) {
+async function create(db, { title, content, exercises, isActive }) {
   const result = await query(
     db,
-    `INSERT INTO messages (id, content, is_active)
-     VALUES ($1, $2, $3)
+    `INSERT INTO messages (id, title, content, exercises, is_active)
+     VALUES ($1, $2, $3, $4, $5)
      RETURNING *`,
-    [createId(), content, isActive]
+    [createId(), title, content, JSON.stringify(exercises), isActive]
   );
   return result.rows[0];
 }
@@ -61,9 +61,19 @@ async function update(db, id, changes) {
   const assignments = [];
   const values = [id];
 
+  if (Object.hasOwn(changes, 'title')) {
+    values.push(changes.title);
+    assignments.push(`title = $${values.length}`);
+  }
+
   if (Object.hasOwn(changes, 'content')) {
     values.push(changes.content);
     assignments.push(`content = $${values.length}`);
+  }
+
+  if (Object.hasOwn(changes, 'exercises')) {
+    values.push(JSON.stringify(changes.exercises));
+    assignments.push(`exercises = $${values.length}`);
   }
 
   if (Object.hasOwn(changes, 'isActive')) {

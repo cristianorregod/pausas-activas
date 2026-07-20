@@ -5,7 +5,9 @@ const { notFound } = require('../lib/errors');
 function serializeMessage(message) {
   return {
     id: message.id,
+    title: message.title,
     content: message.content,
+    exercises: message.exercises,
     isActive: message.is_active,
     createdAt: message.created_at,
     updatedAt: message.updated_at
@@ -31,7 +33,9 @@ async function listMessages(db, query) {
 
 async function createMessage(db, payload) {
   const message = await messagesRepository.create(db, {
+    title: payload.title,
     content: payload.content,
+    exercises: payload.exercises,
     isActive: payload.isActive
   });
   return serializeMessage(message);

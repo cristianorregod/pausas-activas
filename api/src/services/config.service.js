@@ -4,6 +4,8 @@ const { notFound } = require('../lib/errors');
 
 const DEFAULT_MESSAGE = {
   id: null,
+  title: 'Pausa activa',
+  exercises: [],
   content: 'Es momento de tomar una pausa activa.'
 };
 

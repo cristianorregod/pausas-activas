@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
+import type { PopupData } from '../types/electron'
 import './Popup.css'
 
 export function Popup() {
-  const [message, setMessage] = useState('')
+  const [message, setMessage] = useState<PopupData['message'] | null>(null)
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null)
 
   useEffect(() => {
@@ -37,8 +38,15 @@ export function Popup() {
       </button>
 
       <div className="popup__content">
-        <div className="popup__title">🧘 Pausa activa</div>
-        <div className="popup__message">&ldquo;{message}&rdquo;</div>
+        <div className="popup__title">{message?.title ?? 'Pausa activa'}</div>
+        <div className="popup__message">&ldquo;{message?.content ?? ''}&rdquo;</div>
+        {message && message.exercises.length > 0 && (
+          <ul className="popup__exercises" aria-label="Ejercicios">
+            {message.exercises.map((exercise) => (
+              <li key={exercise}>{exercise}</li>
+            ))}
+          </ul>
+        )}
         <div className="popup__countdown">
           <span className="popup__countdown-label">Cerrando en</span>
           <span className="popup__countdown-circle">{secondsLeft ?? '—'}</span>

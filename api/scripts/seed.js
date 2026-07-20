@@ -55,11 +55,11 @@ async function main() {
             updated_at = NOW()`,
       [
         IDS.activeSchedule,
-        'Standard schedule',
+        'Agenda estándar',
         30,
         IDS.adminUser,
         IDS.draftSchedule,
-        'Focus sprint schedule',
+        'Agenda de foco',
         45
       ]
     );
@@ -88,22 +88,30 @@ async function main() {
     );
 
     await db.query(
-      `INSERT INTO messages (id, content, is_active)
+      `INSERT INTO messages (id, title, content, exercises, is_active)
        VALUES
-         ($1, $2, TRUE),
-         ($3, $4, TRUE),
-         ($5, $6, FALSE)
-       ON CONFLICT (id) DO UPDATE
-       SET content = EXCLUDED.content,
-           is_active = EXCLUDED.is_active,
-           updated_at = NOW()`,
+          ($1, $2, $3, $4, TRUE),
+          ($5, $6, $7, $8, TRUE),
+          ($9, $10, $11, $12, FALSE)
+        ON CONFLICT (id) DO UPDATE
+        SET title = EXCLUDED.title,
+            content = EXCLUDED.content,
+            exercises = EXCLUDED.exercises,
+            is_active = EXCLUDED.is_active,
+            updated_at = NOW()`,
       [
         IDS.messageNeck,
-        'Time to stretch your neck and shoulders.',
+        'Cuello y hombros',
+        'Es momento de estirar el cuello y los hombros.',
+        JSON.stringify(['Rotación suave de hombros', 'Inclinación lateral de cuello']),
         IDS.messageWalk,
-        'Stand up and walk for a few minutes.',
+        'Caminata corta',
+        'Levantate y caminá unos minutos para activar el cuerpo.',
+        JSON.stringify(['Levantarse lentamente', 'Caminar por el espacio de trabajo']),
         IDS.messageWater,
-        'Take a short pause and drink a glass of water.'
+        'Pausa para hidratarse',
+        'Tomate una pausa breve y bebé un vaso de agua.',
+        JSON.stringify(['Llenar un vaso de agua', 'Beber lentamente'])
       ]
     );
 

@@ -52,7 +52,9 @@ export interface ActivateScheduleResult {
 
 export interface Message {
   id: string
+  title: string
   content: string
+  exercises: string[]
   isActive: boolean
   createdAt: string
   updatedAt: string

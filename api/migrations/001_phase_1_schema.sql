@@ -42,7 +42,9 @@ CREATE INDEX schedule_times_schedule_id_idx ON schedule_times (schedule_id);
 
 CREATE TABLE messages (
   id UUID PRIMARY KEY,
+  title TEXT NOT NULL,
   content TEXT NOT NULL,
+  exercises JSONB NOT NULL DEFAULT '[]'::jsonb,
   is_active BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()

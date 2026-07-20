@@ -271,19 +271,25 @@ test('admin messages CRUD works', async () => {
     .post('/v1/admin/messages')
     .set('Authorization', `Bearer ${token}`)
     .send({
-      content: 'Remember to drink a glass of water right now.',
+      title: 'Pausa para hidratarse',
+      content: 'Recordá tomar un vaso de agua ahora.',
+      exercises: ['Levantarse', 'Tomar agua'],
       isActive: true
     });
   const updateResponse = await request(app)
     .patch(`/v1/admin/messages/${createResponse.body.data.id}`)
     .set('Authorization', `Bearer ${token}`)
-    .send({ isActive: false });
+    .send({ title: 'Pausa de hidratación actualizada', exercises: ['Respirar profundo'], isActive: false });
   const deleteResponse = await request(app)
     .delete(`/v1/admin/messages/${createResponse.body.data.id}`)
     .set('Authorization', `Bearer ${token}`);
 
   assert.equal(createResponse.status, 201);
+  assert.equal(createResponse.body.data.title, 'Pausa para hidratarse');
+  assert.deepEqual(createResponse.body.data.exercises, ['Levantarse', 'Tomar agua']);
   assert.equal(updateResponse.status, 200);
+  assert.equal(updateResponse.body.data.title, 'Pausa de hidratación actualizada');
+  assert.deepEqual(updateResponse.body.data.exercises, ['Respirar profundo']);
   assert.equal(updateResponse.body.data.isActive, false);
   assert.equal(deleteResponse.status, 204);
 

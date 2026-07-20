@@ -2,6 +2,7 @@ import path from 'node:path'
 import { app, BrowserWindow, Tray, Menu, ipcMain, nativeImage } from 'electron'
 import { initStore, getStore, clearSession } from './store.js'
 import { registerDevice, fetchConfig, logout as apiLogout, isAuthError, setSessionExpiredHandler } from './api-client.js'
+import type { ConfigResponse } from './api-client.js'
 import {
   scheduleNextPopup,
   stopPopupTimer,
@@ -23,7 +24,8 @@ const DEV_SERVER_URL = 'http://localhost:5173'
 let loginWindow: BrowserWindow | null = null
 let popupWindow: BrowserWindow | null = null
 let tray: Tray | null = null
-let popupData: { message: string; duration: number } | null = null
+type ConfigMessage = ConfigResponse['messages'][number]
+let popupData: { message: ConfigMessage; duration: number } | null = null
 let sessionActive = false
 
 function loadWindow(win: BrowserWindow, page: 'login' | 'popup'): void {
@@ -58,13 +60,13 @@ function createLoginWindow(): void {
   })
 }
 
-function createPopupWindow(message: string, durationSeconds: number): void {
+function createPopupWindow(message: ConfigMessage, durationSeconds: number): void {
   popupData = { message, duration: durationSeconds }
   popupWindow?.close()
 
   popupWindow = new BrowserWindow({
-    width: 520,
-    height: 300,
+    width: 620,
+    height: 420,
     resizable: false,
     alwaysOnTop: true,
     frame: false,
@@ -108,7 +110,7 @@ function buildContextMenu(): Menu {
 }
 
 function createTray(): void {
-  const icon = nativeImage.createFromPath(path.join(__dirname, '../assets/tray-icon.png'))
+  const icon = nativeImage.createFromPath(path.join(app.getAppPath(), 'assets/icon_tray.png'))
   tray = new Tray(icon)
   tray.setToolTip('Pausas Activas')
   tray.setContextMenu(buildContextMenu())

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import logoIdico from '../../assets/logo_idico.png'
 import './Login.css'
 
 export function Login() {
@@ -25,8 +26,8 @@ export function Login() {
       <header className="login__header">
         <div className="login__decor login__decor--big" />
         <div className="login__decor login__decor--small" />
-        <div className="login__logo">IDICO</div>
-        <div className="login__subtitle">// PAUSAS ACTIVAS</div>
+        <img className="login__logo" src={logoIdico} alt="IDICO" />
+        <div className="login__subtitle">{'// PAUSAS ACTIVAS'}</div>
       </header>
 
       <form className="login__body" onSubmit={handleSubmit}>

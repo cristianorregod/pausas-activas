@@ -13,8 +13,8 @@ body {
 }
 
 .popup {
-  width: 520px;
-  height: 300px;
+  width: 620px;
+  height: 420px;
   background: var(--color-navy);
   position: relative;
   overflow: hidden;
@@ -65,9 +65,12 @@ body {
 }
 
 .popup__content {
-  padding: 24px 26px 22px;
+  min-height: 100%;
+  padding: 34px 40px 28px;
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
   -webkit-app-region: no-drag;
 }
 
@@ -75,16 +78,30 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 19px;
+  max-width: 500px;
+  font-size: 24px;
+  line-height: 1.2;
   color: #fff;
   font-weight: 700;
 }
 
 .popup__message {
-  margin: 16px 0 20px;
-  font-size: 19px;
+  margin: 24px 0 18px;
+  font-size: 20px;
   line-height: 1.4;
   color: #eef3f6;
+}
+
+.popup__exercises {
+  margin: 0 0 22px;
+  padding-left: 22px;
+  color: #eef3f6;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.popup__exercises li + li {
+  margin-top: 6px;
 }
 
 .popup__countdown {
@@ -92,6 +109,7 @@ body {
   justify-content: flex-end;
   align-items: center;
   gap: 8px;
+  margin-top: auto;
 }
 
 .popup__countdown-label {

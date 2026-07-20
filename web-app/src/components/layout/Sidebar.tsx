@@ -14,13 +14,16 @@ export function Sidebar() {
   return (
     <aside className="flex w-[240px] flex-none flex-col bg-sidebar py-6 text-sidebar-foreground">
       <div className="mb-3 border-b border-white/10 px-6 pb-6">
-        <div className="flex items-baseline gap-1.5">
-          <span className="font-heading text-xl font-bold text-primary">IDICO</span>
-          <span className="text-[9px] font-semibold text-primary">TM SM</span>
+        <div className="rounded-md bg-white px-3 py-2">
+          <img
+            src="/logo_idico.png"
+            alt="IDICO"
+            className="h-auto w-full"
+          />
         </div>
-        <div className="mt-1 text-[9px] font-semibold tracking-wider text-white/45">
+        {/* <div className="mt-1 text-[9px] font-semibold tracking-wider text-white/45 text-center">
           PAUSAS ACTIVAS · ADMIN
-        </div>
+        </div> */}
       </div>
 
       <nav className="flex flex-1 flex-col gap-0.5 px-3">

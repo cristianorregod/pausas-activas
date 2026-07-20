@@ -63,10 +63,8 @@ body {
 }
 
 .login__logo {
-  font-size: 26px;
-  font-weight: 700;
-  color: #fff;
-  letter-spacing: 1px;
+  width: 140px;
+  height: auto;
   z-index: 1;
 }
 

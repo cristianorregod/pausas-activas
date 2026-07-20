@@ -3,7 +3,12 @@ export interface LoginResult {
 }
 
 export interface PopupData {
-  message: string
+  message: {
+    id: string | null
+    title: string
+    content: string
+    exercises: string[]
+  }
   duration: number
 }
 

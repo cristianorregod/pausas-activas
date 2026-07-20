@@ -8,12 +8,16 @@ export interface MessageListParams {
 }
 
 export interface CreateMessageBody {
+  title: string
   content: string
+  exercises: string[]
   isActive?: boolean
 }
 
 export interface UpdateMessageBody {
+  title?: string
   content?: string
+  exercises?: string[]
   isActive?: boolean
 }
 

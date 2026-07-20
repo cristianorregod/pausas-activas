@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { hostname } from 'node:os'
 import type ElectronStoreType from 'electron-store'
+import type { ConfigResponse } from './api-client.js'
 
 export interface StoreSchema {
   auth?: {
@@ -20,15 +21,7 @@ export interface StoreSchema {
     appVersion: string
     lastSeen: string
   }
-  config?: {
-    schedule: {
-      id: string
-      times: string[]
-      durationSeconds: number
-      label: string
-    }
-    messages: Array<{ id: string | null; content: string }>
-  }
+  config?: ConfigResponse
 }
 
 let store: ElectronStoreType<StoreSchema> | undefined

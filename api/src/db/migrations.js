@@ -1,5 +1,6 @@
 const fs = require('fs/promises');
 const path = require('path');
+const { quoteIdentifier } = require('./schema');
 
 const MIGRATIONS_TABLE_SQL = `
   CREATE TABLE IF NOT EXISTS schema_migrations (
@@ -8,7 +9,11 @@ const MIGRATIONS_TABLE_SQL = `
   );
 `;
 
-async function runMigrations(db, migrationsDir) {
+async function runMigrations(db, migrationsDir, schemaName = 'public') {
+  const quotedSchema = quoteIdentifier(schemaName);
+
+  await db.query(`CREATE SCHEMA IF NOT EXISTS ${quotedSchema}`);
+  await db.query(`SET search_path TO ${quotedSchema}, public`);
   await db.query(MIGRATIONS_TABLE_SQL);
 
   const entries = await fs.readdir(migrationsDir);

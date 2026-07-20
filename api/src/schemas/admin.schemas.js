@@ -55,7 +55,9 @@ const updateScheduleSchema = z.object(scheduleBodyFields).partial().refine(
 );
 
 const messageFields = {
+  title: z.string().trim().min(1).max(120),
   content: z.string().trim().min(10).max(300),
+  exercises: z.array(z.string().trim().min(1).max(200)),
   isActive: z.boolean().default(true)
 };
 
@@ -65,7 +67,9 @@ const messagesQuerySchema = paginationQuerySchema.extend({
 
 const createMessageSchema = z.object(messageFields);
 const updateMessageSchema = z.object({
+  title: messageFields.title.optional(),
   content: messageFields.content.optional(),
+  exercises: messageFields.exercises.optional(),
   isActive: z.boolean().optional()
 }).refine((value) => Object.keys(value).length > 0, 'At least one field is required');
 

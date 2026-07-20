@@ -23,7 +23,7 @@ export interface RefreshResponse {
 
 export interface ConfigResponse {
   schedule: { id: string; times: string[]; durationSeconds: number; label: string }
-  messages: Array<{ id: string | null; content: string }>
+  messages: Array<{ id: string | null; title: string; content: string; exercises: string[] }>
 }
 
 export interface HeartbeatResponse {

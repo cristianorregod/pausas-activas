@@ -1,6 +1,7 @@
 import { app } from 'electron'
 import { getStore } from './store.js'
 import { fetchConfig, sendHeartbeat, logReminder, refreshAccessToken } from './api-client.js'
+import type { ConfigResponse } from './api-client.js'
 
 const SYNC_INTERVAL_MS = 60 * 60 * 1000
 const REFRESH_SAFETY_MARGIN_MS = 2 * 60 * 60 * 1000
@@ -9,7 +10,8 @@ let popupTimer: ReturnType<typeof setTimeout> | null = null
 let syncTimer: ReturnType<typeof setInterval> | null = null
 let nextPopupAt: number | null = null
 
-type ShowPopupFn = (message: string, durationSeconds: number) => void
+type ConfigMessage = ConfigResponse['messages'][number]
+type ShowPopupFn = (message: ConfigMessage, durationSeconds: number) => void
 let showPopupImpl: ShowPopupFn | null = null
 
 export function setShowPopupHandler(fn: ShowPopupFn): void {
@@ -78,7 +80,7 @@ export function showPopup(): void {
       console.warn('No se pudo registrar el reminder-log:', err)
     })
   }
-  showPopupImpl?.(message.content, config.schedule.durationSeconds)
+  showPopupImpl?.(message, config.schedule.durationSeconds)
 }
 
 // Horarios fijos no son relativos a "ahora": forzar una pausa extra no reinicia ni

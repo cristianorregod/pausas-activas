@@ -48,6 +48,8 @@ test('GET /v1/config falls back to the default generic message', async () => {
   assert.deepEqual(response.body.data.messages, [
     {
       id: null,
+      title: 'Pausa activa',
+      exercises: [],
       content: 'Es momento de tomar una pausa activa.'
     }
   ]);
