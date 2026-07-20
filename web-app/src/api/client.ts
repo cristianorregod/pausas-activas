@@ -2,8 +2,8 @@ import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios'
 import { authStore } from '@/store/authStore'
 import type { ApiSuccess, RefreshResult } from '@/types/api'
 
-const API_URL = import.meta.env.VITE_API_URL as string
-//const API_URL = window.location.origin + '/v1'
+//const API_URL = import.meta.env.VITE_API_URL as string
+const API_URL = window.location.origin + '/v1'
 
 export const client = axios.create({
   baseURL: API_URL,
